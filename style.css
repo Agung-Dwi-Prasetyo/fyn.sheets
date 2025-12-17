@@ -1,0 +1,191 @@
+/* --- General Styles (DARK MODE) --- */
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Font lebih modern */
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    background-color: #000000; /* Latar Hitam Pekat */
+    color: #ffffff; /* Teks Putih */
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- Navigation Bar --- */
+header {
+    background-color: #000000; /* Header hitam */
+    position: sticky;
+    top: 0;
+    width: 100%;
+    border-bottom: 1px solid #333; /* Garis tipis pemisah */
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.logo {
+    color: white;
+    font-weight: 900; /* Lebih tebal */
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 20px 0;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ccc; /* Putih agak abu agar tidak sakit mata */
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 8px 15px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* --- Section Styling --- */
+section {
+    padding: 100px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    min-height: 80vh;
+}
+
+/* Warna background section disamakan semua hitam agar seamless */
+#product, #uses, #about {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+h1, h2 {
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: -1px; /* Gaya typography modern */
+}
+
+/* --- PRODUCT LAYOUT (Sticky & Flex) --- */
+.product-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+}
+
+.product-text { flex: 1; }
+
+.product-media {
+    flex: 1;
+    position: sticky;
+    top: 100px; 
+    height: fit-content;
+}
+
+/* Placeholder Gambar sekarang gelap/abu */
+.product-placeholder {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0; /* Membuat sudut tajam agar lebih elegan */
+}
+
+.product-placeholder span {
+    color: #555;
+    font-family: monospace;
+}
+
+/* --- ANIMASI SCROLL (MUNCUL DARI BAWAH) --- */
+.animate-target {
+    opacity: 0;
+    transform: translateY(100px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animate-target.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* --- MARQUEE SEPARATOR (TEKS BERJALAN) --- */
+
+/* Wadah utama (Baris Putih) */
+.marquee-separator {
+    background-color: #ffffff; /* Latar Putih */
+    color: #000000; /* Teks Hitam */
+    padding: 5px 0;
+    width: 100%;
+    overflow: hidden; /* Sembunyikan teks yang keluar jalur */
+    white-space: nowrap; /* Mencegah teks turun baris */
+    border-top: 1px solid #fff;
+    border-bottom: 1px solid #fff;
+}
+
+/* Track tempat teks berjalan */
+.marquee-track {
+    display: flex;
+    width: max-content; /* Lebar mengikuti konten */
+    /* PENTING: Animasi loop */
+    animation: scrollText 20s linear infinite;
+}
+
+/* Konten teks */
+.marquee-content {
+    font-size: 1.2rem; /* Ukuran teks besar */
+    font-weight: 800;
+    text-transform: uppercase;
+    font-style: italic;
+    padding-right: 50px; /* Jarak antar pengulangan */
+}
+
+/* Definisi Animasi Gerak ke Kiri */
+@keyframes scrollText {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%); /* Geser setengah karena kita punya 2 konten duplikat */
+    }
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #111;
+    color: #777;
+    text-align: center;
+    padding: 40px;
+    margin-top: 0;
+    border-top: 1px solid #222;
+    font-size: 0.8rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .product-container { flex-direction: column; }
+    .product-media { position: static; width: 100%; margin-top: 30px; }
+    .marquee-content { font-size: 0.9rem; } /* Kecilkan teks marquee di HP */
+}
